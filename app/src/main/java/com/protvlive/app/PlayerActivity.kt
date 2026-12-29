@@ -13,6 +13,7 @@ import android.os.Looper
 import android.webkit.CookieManager
 import android.webkit.WebResourceResponse
 import android.view.Gravity
+import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
 import android.content.pm.ActivityInfo
@@ -38,6 +39,9 @@ class PlayerActivity : Activity() {
     private lateinit var web: WebView
     private var customView: View? = null
     private var customCallback: WebChromeClient.CustomViewCallback? = null
+    private var curChannelId = -1
+    private var curCategory = ""
+    private var curLang = "English"
 
     override fun onCreate(s: Bundle?) {
         super.onCreate(s)
@@ -50,8 +54,15 @@ class PlayerActivity : Activity() {
         val yt = intent.getStringExtra("yt") ?: ""
         val category = intent.getStringExtra("category") ?: ""
         val playlist = intent.getStringExtra("playlist") ?: ""
+        // v2.6 Latest Movies: card tap par wahi film, channel ki
+        // latest nahi. Embed band ho to official watch crop.
+        val startVid = intent.getStringExtra("vid") ?: ""
+        val startTitle = intent.getStringExtra("vidTitle") ?: ""
         val isWebSeries = category == "Web Series" && playlist.isNotBlank()
         val channelId = intent.getIntExtra("id", -1)
+        curChannelId = channelId; curCategory = category; curLang = lang
+        if (TvMode.isTv(this))
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         fun t(ur: String, hi: String, en: String) = en
         fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
         fun roundBg(color: String, radius: Int = 16): GradientDrawable {
@@ -97,6 +108,11 @@ class PlayerActivity : Activity() {
         // YouTube live par hain, site down (522) error screen nahi.
         val genericLiveSite = kind == "LIVE" && yt.isBlank() &&
             !url.contains("youtube.com")
+        // v2.7 Noor TV screenshot: GUIDE official site par video
+        // chota, upar header/text. Ye single-live guide site hai,
+        // Tamasha/Tapmad jaisi list/login guide nahi — is par bhi
+        // ARY Qtv wala full-width top crop + sound autoplay.
+        val guideVideoCrop = kind == "GUIDE" && name == "Noor TV"
         var ytFallbackDone = false
         var currentVid = ""
         var watchFallbackDone = false
@@ -227,19 +243,28 @@ class PlayerActivity : Activity() {
             // v2.4 ARY Qtv: official site ka video bhi full-width
             // top crop (header/khali jagah nahi), shift 0 se shuru.
             setOfficialMode(true, crop = YoutubeCrop.isVideoPage(playUrl) ||
-                genericLiveSite)
-            if (genericLiveSite) web.translationY = 0f
+                genericLiveSite || guideVideoCrop)
+            if (genericLiveSite || guideVideoCrop) web.translationY = 0f
             statusRef.text = msg
             web.loadUrl(playUrl)
         }
         // v2.4 Madani: official site down ho (522 waghera) to error
         // screen kabhi nahi — official YouTube live khud khul jaye.
         fun loadYoutubeLiveFallback(): Boolean {
-            if (ytFallbackDone || yt.isBlank()) return false
+            if (ytFallbackDone) return false
+            // v2.7 PTV Sports: official site error/block ho to
+            // official handle ka live page crop mein (screenshot
+            // par @PTVSPORTSOFFICIALpk verified handle dikha tha).
+            val fb = when {
+                yt.isNotBlank() -> "https://m.youtube.com/channel/$yt/live"
+                name == "PTV Sports" ->
+                    "https://m.youtube.com/@PTVSPORTSOFFICIALpk/live"
+                else -> return false
+            }
             ytFallbackDone = true
             setOfficialMode(true, crop = true)
             statusRef.text = "Official site is down right now — playing the official live stream instead…"
-            web.loadUrl("https://m.youtube.com/channel/$yt/live")
+            web.loadUrl(fb)
             return true
         }
         // v1.7 (Har Pal Geo / ARY Films / StarPlus error 152-4): embed
@@ -468,6 +493,31 @@ class PlayerActivity : Activity() {
                         }
                     }.start()
                 }
+                kind == "VIDEOS" && yt.isNotBlank() && st == 0 &&
+                    startVid.isNotBlank() -> {
+                    setOfficialMode(false)
+                    currentVid = startVid; watchFallbackDone = false
+                    statusRef.text = if (startTitle.isNotBlank())
+                        "Starting: $startTitle" else "Starting movie…"
+                    Thread {
+                        val embedOk = try {
+                            val oe = URL("https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=$startVid&format=json")
+                                .openConnection() as HttpURLConnection
+                            oe.connectTimeout = 6000; oe.readTimeout = 6000
+                            oe.setRequestProperty("User-Agent", "Mozilla/5.0")
+                            oe.responseCode == 200
+                        } catch (e: Exception) { false }
+                        runOnUiThread {
+                            if (isFinishing || isDestroyed) return@runOnUiThread
+                            if (embedOk) {
+                                embedPath = "/embed/$startVid?autoplay=1&mute=0&playsinline=1&rel=0&enablejsapi=1"
+                                statusRef.text = if (startTitle.isNotBlank())
+                                    "▶ $startTitle" else "Movie starting…"
+                                loadEmbed("www.youtube.com")
+                            } else loadOfficialWatch()
+                        }
+                    }.start()
+                }
                 kind == "VIDEOS" && yt.isNotBlank() && st == 0 -> {
                     setOfficialMode(false)
                     statusRef.text = "Starting latest video…"
@@ -500,7 +550,9 @@ class PlayerActivity : Activity() {
                     }.start()
                 }
                 embedPath.isBlank() -> loadOfficialPage(
-                    if (kind == "GUIDE" && category != "Social")
+                    if (guideVideoCrop)
+                        "Starting live stream from the official source…"
+                    else if (kind == "GUIDE" && category != "Social")
                         "Opening the official live section…"
                     else if (kind == "LIVE")
                         "Starting live stream from the official source…"
@@ -623,15 +675,28 @@ class PlayerActivity : Activity() {
                     YoutubeCrop.isYoutube(r?.url?.toString())
                 fun applyCropForUrl(v: WebView?, u: String?) {
                     if (v == null || u.isNullOrBlank()) return
-                    // v2.1: sab GUIDE channels (social ke ilawa) par
-                    // install banner/footer hide + live section scroll.
-                    if (kind == "GUIDE" && category != "Social" && officialMode &&
-                        (u.startsWith("http://") || u.startsWith("https://"))) {
-                        v.evaluateJavascript(GuideClean.js, null)
+                    // v2.7 PTV Sports screenshot ROOT CAUSE: GUIDE
+                    // branch sab se pehle GuideClean chala kar return
+                    // kar deta tha, is liye guide se khula YouTube
+                    // watch page kabhi crop nahi hota tha — header,
+                    // title, comments, related sab dikhta tha.
+                    // Ab YouTube video page SAB se pehle crop hoga,
+                    // channel GUIDE ho ya LIVE/VIDEOS.
+                    if (YoutubeCrop.isYoutube(u)) {
+                        if (YoutubeCrop.isVideoPage(u)) {
+                            if (!cropMode) setOfficialMode(true, crop = true)
+                            v.evaluateJavascript(YoutubeCrop.js, null)
+                            status.text = "▶ Playing from the official source. Tap the video for controls or fullscreen."
+                        } else if (cropMode) {
+                            setOfficialMode(true, crop = false)
+                        }
                         return
                     }
-                    // v2.4 ARY Qtv: official site par video pin/crop.
-                    if (genericLiveSite && officialMode &&
+                    // v2.7 Noor TV + v2.4 ARY Qtv: official site ka
+                    // asal player full-width top pin/crop, header/
+                    // text hide. GuideClean se pehle, warna chota
+                    // video header ke neeche hi reh jata.
+                    if ((genericLiveSite || guideVideoCrop) && officialMode &&
                         (u.startsWith("http://") || u.startsWith("https://"))) {
                         if (!cropMode) {
                             setOfficialMode(true, crop = true)
@@ -640,12 +705,12 @@ class PlayerActivity : Activity() {
                         v.evaluateJavascript(OfficialVideoCrop.js, null)
                         return
                     }
-                    if (!YoutubeCrop.isYoutube(u)) return
-                    if (YoutubeCrop.isVideoPage(u)) {
-                        if (!cropMode) setOfficialMode(true, crop = true)
-                        v.evaluateJavascript(YoutubeCrop.js, null)
-                    } else if (cropMode) {
-                        setOfficialMode(true, crop = false)
+                    // v2.1: baqi GUIDE channels (social ke ilawa) par
+                    // install banner/footer hide + live section scroll.
+                    if (kind == "GUIDE" && category != "Social" && officialMode &&
+                        (u.startsWith("http://") || u.startsWith("https://"))) {
+                        v.evaluateJavascript(GuideClean.js, null)
+                        return
                     }
                 }
                 override fun doUpdateVisitedHistory(v: WebView?, u: String?, isReload: Boolean) {
@@ -658,7 +723,8 @@ class PlayerActivity : Activity() {
                 }
                 override fun onPageFinished(v: WebView?, u: String?) {
                     applyCropForUrl(v, u)
-                    if (officialMode && kind == "LIVE")
+                    if (officialMode && (kind == "LIVE" || guideVideoCrop ||
+                        (cropMode && YoutubeCrop.isVideoPage(u))))
                         status.text = "▶ Live from the official source. Tap the video for controls or fullscreen."
                     if (!officialMode && embedPath.isNotBlank() && stage < 2)
                         status.text = if (kind == "LIVE") "▶ Live playing from the official source." else "▶ Playing from the official source. More episodes: official button below."
@@ -701,7 +767,11 @@ class PlayerActivity : Activity() {
         val playerFrame = FrameLayout(this).apply {
             setBackgroundColor(Color.BLACK)
             val w = resources.displayMetrics.widthPixels
-            layoutParams = LinearLayout.LayoutParams(-1, w * 9 / 16)
+            val h = resources.displayMetrics.heightPixels
+            // TV landscape: video screen se bahar na jaye, controls bhi dikhen
+            val ph = if (TvMode.isTv(this@PlayerActivity))
+                minOf(w * 9 / 16, (h * 0.60f).toInt()) else w * 9 / 16
+            layoutParams = LinearLayout.LayoutParams(-1, ph)
             addView(web)
         }
         playerFrameRef = playerFrame
@@ -1010,9 +1080,55 @@ class PlayerActivity : Activity() {
                 }
             }
         })
+        if (TvMode.isTv(this)) controls.addView(TextView(this).apply {
+            text = "🎮 Remote: OK = Play/Pause  •  CH+ / CH- = Next/Previous channel  •  Back = Channel list"
+            textSize = 14f; setTextColor(Color.parseColor("#F2C14E"))
+            typeface = AppFonts.bold; gravity = Gravity.CENTER
+            setPadding(dp(16), dp(10), dp(16), dp(4))
+        })
         setContentView(root)
         AppFonts.applyTo(root)
+        TvMode.overscan(root); TvMode.apply(root)
         loadPlay(web)
+    }
+
+    // v2.5 TV remote keys: OK/media = play-pause, CH+/- = channel zap
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            when (event.keyCode) {
+                KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY,
+                KeyEvent.KEYCODE_MEDIA_PAUSE -> {
+                    if (::web.isInitialized) TvMode.togglePlayPause(web); return true }
+                KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER,
+                KeyEvent.KEYCODE_NUMPAD_ENTER -> {
+                    // Button focused ho to OK usi ko dabaye; warna play/pause
+                    val f = currentFocus
+                    if ((f == null || f is WebView) && ::web.isInitialized) {
+                        TvMode.togglePlayPause(web); return true }
+                }
+                KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_MEDIA_NEXT -> { zap(1); return true }
+                KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_MEDIA_PREVIOUS -> { zap(-1); return true }
+            }
+        }
+        return super.dispatchKeyEvent(event)
+    }
+    private fun zap(dir: Int) {
+        try {
+            val all = Channels.load(this)
+            val pool = all.filter { it.category == curCategory && it.url.isNotBlank() }
+                .ifEmpty { all.filter { it.kind == "LIVE" && it.url.isNotBlank() } }
+            if (pool.size < 2) return
+            val idx = pool.indexOfFirst { it.id == curChannelId }
+            val next = pool[(idx + dir).mod(pool.size)]
+            Toast.makeText(this, next.name, Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, PlayerActivity::class.java).apply {
+                putExtra("id", next.id); putExtra("name", next.name)
+                putExtra("url", next.url); putExtra("note", next.note)
+                putExtra("kind", next.kind); putExtra("lang", curLang)
+                putExtra("yt", next.yt); putExtra("category", next.category)
+                putExtra("playlist", next.playlist)
+            }); finish()
+        } catch (e: Exception) { }
     }
 
     override fun onBackPressed() {

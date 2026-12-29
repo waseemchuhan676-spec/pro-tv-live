@@ -6,8 +6,8 @@ android {
         applicationId = "com.protvlive.app"
         minSdk = 24
         targetSdk = 34
-        versionCode = 24
-        versionName = "2.4.0"
+        versionCode = 28
+        versionName = "2.8.0"
     }
     signingConfigs {
         create("permanent") {

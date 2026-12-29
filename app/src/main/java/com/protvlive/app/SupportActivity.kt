@@ -4,6 +4,8 @@ import android.app.Activity
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.view.Gravity
 import android.view.inputmethod.EditorInfo
@@ -115,6 +117,14 @@ class SupportActivity : Activity() {
         }
         inputRow.addView(input)
         inputRow.addView(Button(this).apply {
+            text = "🎤"; isAllCaps = false; textSize = 18f
+            contentDescription = "Voice question"
+            setTextColor(white); background = round(card, 14)
+            layoutParams = LinearLayout.LayoutParams(dp(56), dp(52)).apply { rightMargin = dp(8) }
+            setPadding(0, 0, 0, 0)
+            setOnClickListener { TvMode.startVoice(this@SupportActivity, 79, "Apna sawal bolen") }
+        })
+        inputRow.addView(Button(this).apply {
             text = title("send"); textSize = 16f; isAllCaps = false
             setTextColor(Color.parseColor("#081733")); typeface = AppFonts.bold
             background = round(gold, 14)
@@ -125,8 +135,19 @@ class SupportActivity : Activity() {
         root.addView(inputRow)
         setContentView(root)
         AppFonts.applyTo(root)
+        TvMode.overscan(root); TvMode.apply(root)
+        if (TvMode.isTv(this))
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
 
         restore()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION") super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 79 && resultCode == RESULT_OK) {
+            TvMode.voiceResult(data)?.let { ask(it) }
+        }
     }
 
     private fun sendFromInput() {
@@ -157,7 +178,7 @@ class SupportActivity : Activity() {
                 if (mine) leftMargin = dp(48) else rightMargin = dp(48)
             }
         }
-        messages.addView(bubble)
+        messages.addView(bubble); TvMode.apply(bubble)
         scroll.post { scroll.fullScroll(ScrollView.FOCUS_DOWN) }
         if (save) {
             val old = prefs.getString("support_chat", "") ?: ""

@@ -2,6 +2,8 @@ package com.protvlive.app
 
 import android.app.Activity
 import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.view.KeyEvent
 import android.graphics.*
 import android.os.Bundle
 import android.os.Handler
@@ -26,9 +28,15 @@ class SplashActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         AppFonts.init(this)
+        if (TvMode.isTv(this)) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContentView(SplashView(this))
         handler.postDelayed(goHome, 1900)
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN) { navigate(); return true }
+        return super.dispatchKeyEvent(event)
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {

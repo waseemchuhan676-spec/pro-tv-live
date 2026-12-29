@@ -24,7 +24,9 @@ import android.os.Handler
 import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
+import android.content.pm.ActivityInfo
 import android.view.Gravity
+import android.view.KeyEvent
 import android.view.View
 import android.widget.*
 
@@ -38,6 +40,8 @@ class MainActivity : Activity() {
     private lateinit var subtitle: TextView
     private lateinit var searchView: EditText
     private lateinit var tabsLayout: LinearLayout
+    private lateinit var historyRow: LinearLayout
+    private val tv: Boolean get() = TvMode.isTv(this)
     private lateinit var all: List<Channel>
     private var tab = "Home"
     private var query = ""
@@ -48,6 +52,15 @@ class MainActivity : Activity() {
     private var ratingShownThisSession = false
     private var pendingMatch: Match? = null
     private val avatarCache = HashMap<Int, Bitmap>()
+    // v2.6: Latest Movies — sab movie channels ki nayi asal films
+    private data class LatestMovie(val vid: String, val title: String,
+        val channelId: Int, val channelName: String,
+        val publishedMs: Long, val thumb: String)
+    private val latestThumbCache = HashMap<String, Bitmap>()
+    private var latestMovies: List<LatestMovie> = emptyList()
+    private var latestMoviesAt = 0L
+    private var latestFetching = false
+    private val latestCallbacks = mutableListOf<(List<LatestMovie>) -> Unit>()
     private val countdownHandler = Handler(Looper.getMainLooper())
     private val countdownTargets = mutableListOf<Pair<Match, Button>>()
     private val countdownRunnable = object : Runnable {
@@ -414,6 +427,63 @@ class MainActivity : Activity() {
         render()
     }
 
+    // v2.5 TV mode: voice search, search history chips, remote channel zap
+    private fun saveHistory(q: String) {
+        val clean = q.trim().lowercase()
+        if (clean.length < 2) return
+        val old = (prefs.getString("search_history", "") ?: "")
+            .split("|").filter { it.isNotBlank() && it != clean }
+        prefs.edit().putString("search_history",
+            (listOf(clean) + old).take(8).joinToString("|")).apply()
+        refreshHistory()
+    }
+    private fun refreshHistory() {
+        if (!::historyRow.isInitialized) return
+        historyRow.removeAllViews()
+        val items = (prefs.getString("search_history", "") ?: "")
+            .split("|").filter { it.isNotBlank() }
+        if (items.isEmpty()) { historyRow.visibility = View.GONE; return }
+        historyRow.visibility = View.VISIBLE
+        historyRow.addView(TextView(this).apply {
+            text = "🕘"; textSize = 16f; gravity = Gravity.CENTER
+            setPadding(dp(4), 0, dp(8), 0)
+        })
+        for (q in items) historyRow.addView(Button(this).apply {
+            text = q; isAllCaps = false; textSize = 14f; typeface = AppFonts.bold
+            setTextColor(white); background = strokeRound(card, 20, Color.parseColor("#31549B"))
+            layoutParams = LinearLayout.LayoutParams(-2, dp(44)).apply { rightMargin = dp(8) }
+            setPadding(dp(16), 0, dp(16), 0)
+            setOnClickListener { searchView.setText(q) }
+        })
+        AppFonts.applyTo(historyRow); TvMode.apply(historyRow)
+    }
+    private fun zapLive(dir: Int) {
+        val live = sorted(all.filter { it.kind == "LIVE" && it.url.isNotBlank() })
+        if (live.isEmpty()) return
+        val cur = live.indexOfFirst { it.id == recentIds().firstOrNull() }
+        val next = live[(cur + dir).mod(live.size)]
+        Toast.makeText(this, next.name, Toast.LENGTH_SHORT).show()
+        open(next)
+    }
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            when (event.keyCode) {
+                KeyEvent.KEYCODE_SEARCH, KeyEvent.KEYCODE_ASSIST -> {
+                    TvMode.startVoice(this, 77, "Channel, match ya drama bolen"); return true }
+                KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_MEDIA_NEXT -> { zapLive(1); return true }
+                KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_MEDIA_PREVIOUS -> { zapLive(-1); return true }
+            }
+        }
+        return super.dispatchKeyEvent(event)
+    }
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION") super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 77 && resultCode == RESULT_OK) {
+            TvMode.voiceResult(data)?.let { saveHistory(it); searchView.setText(it) }
+        }
+    }
+
     private fun menuButton(label: String, action: () -> Unit) = Button(this).apply {
         text = label; isAllCaps = false; textSize = 16f; typeface = AppFonts.bold
         setTextColor(white); background = strokeRound(card, 16, Color.parseColor("#31549B"))
@@ -430,7 +500,7 @@ class MainActivity : Activity() {
         prefs.edit().putInt("launches", prefs.getInt("launches", 0) + 1).apply()
         intent?.getStringExtra("tab")?.let { tab = it }
         val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
+            orientation = if (tv) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
             background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
                 intArrayOf(Color.parseColor("#0A1E46"), Color.parseColor("#123B7A"),
                     Color.parseColor("#25165C"), Color.parseColor("#050B1A")))
@@ -466,10 +536,13 @@ class MainActivity : Activity() {
             setPadding(0, 0, 0, 0)
             setOnClickListener { action() }
         }
+        header.addView(headerBtn("🎤", "Voice search") {
+            TvMode.startVoice(this, 77, "Channel, match ya drama bolen") })
         header.addView(headerBtn("💬", s("support")) {
             startActivity(Intent(this, SupportActivity::class.java)) })
         header.addView(headerBtn("↗", s("share")) { shareApp() })
-        root.addView(header)
+        val column = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        column.addView(header)
         searchView = EditText(this).apply {
             setHintTextColor(muted); setTextColor(white); textSize = 16f
             background = strokeRound(Color.parseColor("#0E2A5C"), 28, Color.parseColor("#31549B"))
@@ -484,16 +557,25 @@ class MainActivity : Activity() {
             override fun beforeTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) {}
             override fun onTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) {}
         })
-        root.addView(searchView)
+        column.addView(searchView)
+        historyRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            visibility = View.GONE
+            layoutParams = LinearLayout.LayoutParams(-1, -2)
+                .apply { setMargins(dp(16), 0, dp(16), dp(8)) }
+        }
+        column.addView(HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false; addView(historyRow) })
         val scroll = ScrollView(this).apply {
             layoutParams = LinearLayout.LayoutParams(-1, 0, 1f)
         }
         content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(2), dp(14), dp(20))
         }
-        scroll.addView(content); root.addView(scroll)
+        scroll.addView(content); column.addView(scroll)
         tabsLayout = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
+            orientation = if (tv) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
+            if (tv) layoutParams = LinearLayout.LayoutParams(dp(156), -1)
             background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
                 intArrayOf(Color.parseColor("#081733"), Color.parseColor("#172554"),
                     Color.parseColor("#081733")))
@@ -508,7 +590,9 @@ class MainActivity : Activity() {
                 gravity = Gravity.CENTER; isClickable = true; isFocusable = true
                 contentDescription = tname
                 setPadding(dp(2), dp(5), dp(2), dp(5))
-                layoutParams = LinearLayout.LayoutParams(0, dp(64), 1f)
+                layoutParams = if (tv) LinearLayout.LayoutParams(-1, dp(92))
+                    .apply { setMargins(dp(4), dp(4), dp(4), dp(4)) }
+                else LinearLayout.LayoutParams(0, dp(64), 1f)
                     .apply { setMargins(dp(2), 0, dp(2), 0) }
                 setOnClickListener {
                     tab = tname; selectedCategory = null
@@ -527,9 +611,21 @@ class MainActivity : Activity() {
             })
             tabsLayout.addView(tabBox)
         }
-        root.addView(tabsLayout)
+        if (tv) {
+            column.layoutParams = LinearLayout.LayoutParams(0, -1, 1f)
+            root.addView(tabsLayout); root.addView(column)
+        } else {
+            column.layoutParams = LinearLayout.LayoutParams(-1, 0, 1f)
+            root.addView(column); root.addView(tabsLayout)
+        }
         setContentView(root)
         AppFonts.applyTo(root)
+        TvMode.overscan(root); TvMode.apply(root)
+        if (tv) {
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+            tabsLayout.getChildAt(0)?.post { tabsLayout.getChildAt(0)?.requestFocus() }
+        }
+        refreshHistory()
         refreshChrome()
         if (!prefs.getBoolean("setup_done", false)) firstRun()
         render()
@@ -705,7 +801,7 @@ class MainActivity : Activity() {
         })
         return tile
     }
-    private fun channelGrid(list: List<Channel>, cols: Int = 3): View {
+    private fun channelGrid(list: List<Channel>, cols: Int = if (tv) 6 else 3): View {
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         for (chunk in list.chunked(cols)) {
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -794,11 +890,14 @@ class MainActivity : Activity() {
         val items = listOf(
             Triple("🏏", tr("لائیو میچ", "लाइव मैच", "Live Match")) {
                 searchView.setText("live match") },
+            Triple("🆕", "Latest Movies") {
+                tab = "LatestMovies"; refreshChrome(); render() },
             Triple("🔴", tr("لائیو خبریں", "लाइव न्यूज़", "Live News")) { goCategory(newsCat) },
             Triple("🎬", catName("Movies")) { goCategory("Movies") },
             Triple("🍿", "Web Series") { goCategory("Web Series") },
             Triple("🏏", s("Sports")) { tab = "Sports"; refreshChrome(); render() },
             Triple("🧸", tr("کارٹون", "कार्टून", "Cartoon")) { goCategory("Kids / Cartoons") },
+            Triple("📚", "Kids Learning") { goCategory("Kids Learning") },
             Triple("🎵", tr("گانے", "गाने", "Songs")) {
                 all.firstOrNull { it.category == "Videos / Songs" }?.let { open(it) } },
             Triple("🎭", tr("ڈرامے", "ड्रामा", "Drama")) { goCategory(dramaCat) })
@@ -807,7 +906,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
             background = strokeRound(card, 18, Color.parseColor("#31549B"))
             isClickable = true; isFocusable = true; contentDescription = label
-            layoutParams = LinearLayout.LayoutParams(dp(88), dp(84))
+            layoutParams = LinearLayout.LayoutParams(dp(88), dp(92))
                 .apply { rightMargin = dp(10) }
             setOnClickListener { action() }
             addView(TextView(this@MainActivity).apply {
@@ -815,9 +914,9 @@ class MainActivity : Activity() {
                 includeFontPadding = false
             })
             addView(TextView(this@MainActivity).apply {
-                text = label; textSize = 13f; setTextColor(white)
+                text = label; textSize = 12.5f; setTextColor(white)
                 typeface = AppFonts.bold; gravity = Gravity.CENTER
-                maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
+                maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END
                 setPadding(dp(4), dp(4), dp(4), 0)
             })
         })
@@ -990,7 +1089,7 @@ class MainActivity : Activity() {
             "Drama Pakistan", "Drama India" -> "🎭"
             "Movies" -> "🎬"; "Web Series" -> "🍿"; "Videos / Songs" -> "🎵"; "Social" -> "👥"
             "Sports Guide", "Sports Highlights" -> "🏏"
-            "Kids / Cartoons" -> "🧸"; "Music" -> "🎧"; "Cooking" -> "🍳"
+            "Kids / Cartoons" -> "🧸"; "Kids Learning" -> "📚"; "Music" -> "🎧"; "Cooking" -> "🍳"
             "Travel" -> "✈️"; "Wildlife / Science" -> "🦁"; "Education" -> "📚"
             "Religious" -> "🕌"; else -> "📺"
         }
@@ -1030,6 +1129,269 @@ class MainActivity : Activity() {
         return box
     }
 
+
+    // ---------- v2.6: Latest Movies ----------
+    // Sab Movies channels (official YouTube walay) ke RSS feed se nayi
+    // asal full films: scenes/songs/trailers/shorts filter, "full movie /
+    // hindi dubbed / telefilm" walay title hi list mein. Natija time ke
+    // hisab se (sab se nayi pehle), aik channel se zyada se zyada 2.
+    // Cache: memory + phone par (30 min fresh), offline par purani list.
+    private fun agoText(ms: Long): String {
+        if (ms <= 0) return ""
+        val mins = ((System.currentTimeMillis() - ms) / 60000).coerceAtLeast(0)
+        return when {
+            mins < 2 -> "just now"
+            mins < 60 -> "$mins minutes ago"
+            mins < 120 -> "1 hour ago"
+            mins < 60 * 24 -> "${mins / 60} hours ago"
+            mins < 60 * 48 -> "1 day ago"
+            else -> "${mins / (60 * 24)} days ago"
+        }
+    }
+    private fun loadLatestCache() {
+        if (latestMovies.isNotEmpty()) return
+        try {
+            val arr = org.json.JSONArray(prefs.getString("latest_movies", "[]") ?: "[]")
+            val list = ArrayList<LatestMovie>()
+            for (i in 0 until arr.length()) {
+                val o = arr.getJSONObject(i)
+                list.add(LatestMovie(o.getString("v"), o.getString("t"),
+                    o.getInt("c"), o.getString("cn"), o.getLong("p"),
+                    o.optString("th")))
+            }
+            latestMovies = list
+            latestMoviesAt = prefs.getLong("latest_movies_at", 0)
+        } catch (e: Exception) { }
+    }
+    private fun fetchLatestMovies(done: (List<LatestMovie>) -> Unit) {
+        loadLatestCache()
+        val fresh = System.currentTimeMillis() - latestMoviesAt < 30L * 60 * 1000
+        if (latestMovies.isNotEmpty() && fresh) { done(latestMovies); return }
+        synchronized(latestCallbacks) {
+            latestCallbacks.add(done)
+            if (latestFetching) return
+            latestFetching = true
+        }
+        val movieChannels = all.filter {
+            it.category == "Movies" && it.kind == "VIDEOS" && it.yt.isNotBlank() }
+        Thread {
+            val bad = listOf("#shorts", "#short", "teaser", "trailer", "promo",
+                "recap", "coming soon", "preview", "announcement", "scene",
+                "song", "jukebox", "clip", "dialogue", "status")
+            val good = listOf("full movie", "full film", "telefilm",
+                "full hindi", "hindi dubbed", "dubbed movie", "full telefilm")
+            val pool = java.util.concurrent.Executors.newFixedThreadPool(6)
+            val futures = movieChannels.map { ch ->
+                pool.submit<List<LatestMovie>> {
+                    val out = ArrayList<LatestMovie>()
+                    try {
+                        val blocked = prefs.getStringSet("blocked_${ch.yt}",
+                            emptySet()) ?: emptySet()
+                        val conn = java.net.URL(
+                            "https://www.youtube.com/feeds/videos.xml?channel_id=${ch.yt}")
+                            .openConnection() as java.net.HttpURLConnection
+                        conn.connectTimeout = 8000; conn.readTimeout = 10000
+                        conn.setRequestProperty("User-Agent", "Mozilla/5.0")
+                        if (conn.responseCode != 200) return@submit out
+                        val xml = conn.inputStream.bufferedReader()
+                            .use { it.readText() }
+                        val fmt = SimpleDateFormat(
+                            "yyyy-MM-dd'T'HH:mm:ssXXX", Locale.US)
+                        fmt.timeZone = TimeZone.getTimeZone("UTC")
+                        for (e in Regex("<entry>(.*?)</entry>",
+                            RegexOption.DOT_MATCHES_ALL).findAll(xml)) {
+                            val block = e.value
+                            if (block.contains("/shorts/")) continue
+                            val vid = Regex("<yt:videoId>([\\w-]{11})</yt:videoId>")
+                                .find(block)?.groupValues?.get(1) ?: continue
+                            if (vid in blocked) continue
+                            var title = Regex("<title>([^<]+)</title>")
+                                .find(block)?.groupValues?.get(1) ?: continue
+                            title = android.text.Html.fromHtml(title,
+                                android.text.Html.FROM_HTML_MODE_LEGACY)
+                                .toString().trim()
+                            val t = title.lowercase()
+                            if (bad.any { t.contains(it) }) continue
+                            // Sirf asal film: full movie/dubbed/telefilm
+                            // ya title mein movie/film lazmi hai.
+                            if (good.none { t.contains(it) } &&
+                                !t.contains("movie") && !t.contains("film"))
+                                continue
+                            val pubMs = try { fmt.parse(
+                                Regex("<published>([^<]+)</published>")
+                                    .find(block)?.groupValues?.get(1) ?: "")
+                                ?.time ?: 0L } catch (ex: Exception) { 0L }
+                            val thumb = Regex("<media:thumbnail url=\"([^\"]+)\"")
+                                .find(block)?.groupValues?.get(1)
+                                ?: "https://i.ytimg.com/vi/$vid/mqdefault.jpg"
+                            out.add(LatestMovie(vid, title, ch.id, ch.name,
+                                pubMs, thumb))
+                        }
+                    } catch (e: Exception) { }
+                    out.sortedByDescending { it.publishedMs }.take(3)
+                }
+            }
+            val allFound = ArrayList<LatestMovie>()
+            for (f in futures) try { allFound.addAll(f.get()) }
+                catch (e: Exception) { }
+            pool.shutdown()
+            // Dedupe (vid + title), sab se nayi pehle, channel cap 2
+            val seenVid = mutableSetOf<String>()
+            val seenTitle = mutableSetOf<String>()
+            val sortedFound = allFound.sortedByDescending { it.publishedMs }
+                .filter { m ->
+                    val key = m.title.lowercase()
+                        .replace(Regex("[^a-z0-9]"), "")
+                    seenVid.add(m.vid) && (key.isBlank() || seenTitle.add(key))
+                }
+            val picked = ArrayList<LatestMovie>()
+            val perChannel = HashMap<Int, Int>()
+            for (m in sortedFound) {
+                if (picked.size >= 36) break
+                val n = perChannel[m.channelId] ?: 0
+                if (n >= 2) continue
+                perChannel[m.channelId] = n + 1; picked.add(m)
+            }
+            if (picked.size < 36) for (m in sortedFound) {
+                if (picked.size >= 36) break
+                if (m !in picked) picked.add(m)
+            }
+            val result = picked.sortedByDescending { it.publishedMs }
+            runOnUiThread {
+                if (result.isNotEmpty()) {
+                    latestMovies = result
+                    latestMoviesAt = System.currentTimeMillis()
+                    try {
+                        val arr = org.json.JSONArray()
+                        for (m in result) arr.put(org.json.JSONObject().apply {
+                            put("v", m.vid); put("t", m.title); put("c", m.channelId)
+                            put("cn", m.channelName); put("p", m.publishedMs)
+                            put("th", m.thumb) })
+                        prefs.edit().putString("latest_movies", arr.toString())
+                            .putLong("latest_movies_at", latestMoviesAt).apply()
+                    } catch (e: Exception) { }
+                }
+                val cbs: List<(List<LatestMovie>) -> Unit>
+                synchronized(latestCallbacks) {
+                    cbs = latestCallbacks.toList(); latestCallbacks.clear()
+                    latestFetching = false
+                }
+                cbs.forEach { it(latestMovies) }
+            }
+        }.start()
+    }
+    private fun openLatestMovie(m: LatestMovie) {
+        val ch = all.firstOrNull { it.id == m.channelId } ?: return
+        if (!isOnline()) {
+            AlertDialog.Builder(this).setTitle(m.title)
+                .setMessage(s("offlineOpen"))
+                .setPositiveButton(s("retry")) { _, _ -> openLatestMovie(m) }
+                .setNegativeButton(s("cancel"), null).show()
+            return
+        }
+        recordRecent(ch.id)
+        startActivity(Intent(this, PlayerActivity::class.java).apply {
+            putExtra("id", ch.id); putExtra("name", ch.name)
+            putExtra("url", ch.url); putExtra("note", ch.note)
+            putExtra("kind", ch.kind); putExtra("lang", lang())
+            putExtra("yt", ch.yt); putExtra("category", ch.category)
+            putExtra("playlist", ch.playlist)
+            putExtra("vid", m.vid); putExtra("vidTitle", m.title)
+        })
+    }
+    private fun latestMovieCard(m: LatestMovie, horizontal: Boolean): View {
+        val cardW = if (horizontal) dp(196) else -1
+        val box = LinearLayout(this).apply {
+            orientation = if (horizontal) LinearLayout.VERTICAL
+                else LinearLayout.HORIZONTAL
+            gravity = if (horizontal) Gravity.TOP else Gravity.CENTER_VERTICAL
+            background = strokeRound(card, 16, Color.parseColor("#31549B"))
+            setPadding(dp(8), dp(8), dp(8), dp(10))
+            layoutParams = LinearLayout.LayoutParams(cardW, -2).apply {
+                if (horizontal) rightMargin = dp(10)
+                else setMargins(0, dp(4), 0, dp(4)) }
+            isClickable = true; isFocusable = true; contentDescription = m.title
+            setOnClickListener { openLatestMovie(m) }
+        }
+        val thumb = ImageView(this).apply {
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            setBackgroundColor(Color.parseColor("#0A1E46"))
+            contentDescription = m.title
+            layoutParams = if (horizontal)
+                LinearLayout.LayoutParams(-1, dp(104))
+            else LinearLayout.LayoutParams(dp(140), dp(80))
+        }
+        box.addView(thumb)
+        val cachedBmp = latestThumbCache[m.vid]
+        if (cachedBmp != null) thumb.setImageBitmap(cachedBmp)
+        else Thread {
+            try {
+                val bmp = java.net.URL(m.thumb).openStream().use {
+                    BitmapFactory.decodeStream(it) }
+                if (bmp != null) runOnUiThread {
+                    latestThumbCache[m.vid] = bmp
+                    if (!isFinishing && !isDestroyed) thumb.setImageBitmap(bmp) }
+            } catch (e: Exception) { }
+        }.start()
+        val texts = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                if (horizontal) -1 else 0, -2, if (horizontal) 0f else 1f)
+                .apply { if (!horizontal) leftMargin = dp(10) }
+        }
+        texts.addView(TextView(this).apply {
+            text = "▶ " + m.title; textSize = 13.5f; setTextColor(white)
+            typeface = AppFonts.bold; maxLines = 2
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            if (horizontal) { minLines = 2; setPadding(0, dp(8), 0, 0) }
+        })
+        texts.addView(TextView(this).apply {
+            text = m.channelName + " • " + agoText(m.publishedMs)
+            textSize = 11.5f; setTextColor(gold); maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            setPadding(0, dp(3), 0, 0)
+        })
+        box.addView(texts)
+        return box
+    }
+    private fun fillLatestMovies(box: LinearLayout, horizontal: Boolean) {
+        loadLatestCache()
+        fun show(list: List<LatestMovie>, loading: Boolean) {
+            if (!box.isAttachedToWindow && box.parent == null) return
+            box.removeAllViews()
+            if (list.isEmpty()) {
+                box.addView(body(if (loading)
+                    "Loading latest movies from official channels…"
+                else "Latest movies could not load right now. Check internet and tap Retry."))
+                if (!loading) box.addView(menuButton(s("retry")) {
+                    latestMoviesAt = 0; fillLatestMovies(box, horizontal) })
+                AppFonts.applyTo(box); TvMode.apply(box); return
+            }
+            val shown = if (horizontal) list.take(12) else list
+            if (horizontal) {
+                val row = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL }
+                shown.forEach { row.addView(latestMovieCard(it, true)) }
+                box.addView(HorizontalScrollView(this).apply {
+                    isHorizontalScrollBarEnabled = false; addView(row) })
+                box.addView(Button(this).apply {
+                    text = "🆕 See all latest movies ›"; textSize = 14f
+                    isAllCaps = false; typeface = AppFonts.bold
+                    setTextColor(Color.parseColor("#081733"))
+                    background = round(gold, 22)
+                    layoutParams = LinearLayout.LayoutParams(-1, dp(48))
+                        .apply { topMargin = dp(10) }
+                    setOnClickListener {
+                        tab = "LatestMovies"; refreshChrome(); render() }
+                })
+            } else shown.forEach { box.addView(latestMovieCard(it, false)) }
+            if (loading) box.addView(body("Refreshing…"))
+            AppFonts.applyTo(box); TvMode.apply(box)
+        }
+        show(latestMovies, loading = true)
+        fetchLatestMovies { list -> show(list, loading = false) }
+    }
+
     private fun open(ch: Channel) {
         if (ch.url.isNotBlank() && !isOnline()) {
             AlertDialog.Builder(this).setTitle(ch.name).setMessage(s("offlineOpen"))
@@ -1044,6 +1406,7 @@ class MainActivity : Activity() {
             return
         }
         recordRecent(ch.id)
+        if (query.isNotBlank()) saveHistory(query)
         if (ch.category == "Videos / Songs") {
             startActivity(Intent(this, SearchActivity::class.java).apply {
                 putExtra("lang", lang()); putExtra("query", "")
@@ -1063,7 +1426,15 @@ class MainActivity : Activity() {
         "khabrain" to listOf("news"), "khabar" to listOf("news"), "khabrein" to listOf("news"),
         "bachay" to listOf("kids", "cartoon"), "bacha" to listOf("kids", "cartoon"),
         "bachon" to listOf("kids", "cartoon"), "cartoon" to listOf("kids"),
-        "film" to listOf("movies"), "web" to listOf("web series"),
+        "mowgli" to listOf("mowgli", "jungle"), "bheem" to listOf("bheem"),
+        "motu" to listOf("motu"), "patlu" to listOf("patlu"),
+        "shiva" to listOf("shiva"), "honey" to listOf("honey bunny"),
+        "seekho" to listOf("learning"), "seekhna" to listOf("learning"),
+        "urdu" to listOf("urdu"), "english" to listOf("english learning"),
+        "alphabet" to listOf("alphabet"), "phonics" to listOf("phonics"),
+        "abc" to listOf("abc", "alphabet"), "learning" to listOf("learning"),
+        "film" to listOf("movies"), "latest" to listOf("movies"),
+        "nayi" to listOf("movies"), "web" to listOf("web series"),
         "series" to listOf("web series"), "season" to listOf("web series"),
         "episode" to listOf("web series"), "episodes" to listOf("web series"), "madrasi" to listOf("south indian"),
         "south" to listOf("south indian"), "tamil" to listOf("south indian"),
@@ -1129,7 +1500,7 @@ class MainActivity : Activity() {
         return terms.any { hay.contains(it) }
     }
 
-    private fun render() { renderInner(); AppFonts.applyTo(content) }
+    private fun render() { renderInner(); AppFonts.applyTo(content); TvMode.apply(content) }
     private fun renderInner() {
         if (!::content.isInitialized) return
         countdownTargets.clear()
@@ -1197,6 +1568,14 @@ class MainActivity : Activity() {
                     refreshChrome(); render()
                 })
                 content.addView(quickRow())
+                // v2.6: Latest Movies — sab movie channels ki nayi films
+                content.addView(sectionHeader("🆕 Latest Movies") {
+                    tab = "LatestMovies"; refreshChrome(); render() })
+                content.addView(body("Newest full movies from all official movie channels. Tap a poster, the film plays."))
+                val latestBox = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL }
+                content.addView(latestBox)
+                fillLatestMovies(latestBox, horizontal = true)
                 // Videos/Songs gold banner
                 content.addView(bannerCard(s("videosSongs"), s("videosSongsSub"),
                     tr("گانا تلاش کریں", "गाना खोजें", "Search Songs"),
@@ -1256,6 +1635,31 @@ class MainActivity : Activity() {
                         refreshChrome(); render() })
                     content.addView(channelGrid(series.take(6)))
                 }
+                // v2.8: desi cartoons + kids learning (official channels)
+                val cartoons = sorted(filtered(all.filter {
+                    it.category == "Kids / Cartoons" && it.id >= 140 }))
+                if (cartoons.isNotEmpty()) {
+                    content.addView(bannerCard("🧸 Cartoons",
+                        "Motu Patlu, Chhota Bheem, Mowgli, Shiva + Pakistani cartoons",
+                        "Watch Cartoons",
+                        cartoons.firstOrNull { it.avatar.isNotBlank() }) {
+                        tab = "Categories"; selectedCategory = "Kids / Cartoons"
+                        refreshChrome(); render()
+                    })
+                    content.addView(sectionHeader("🧸 Cartoons (${cartoons.size})") {
+                        tab = "Categories"; selectedCategory = "Kids / Cartoons"
+                        refreshChrome(); render() })
+                    content.addView(channelGrid(cartoons.take(6)))
+                }
+                val learning = sorted(filtered(all.filter {
+                    it.category == "Kids Learning" }))
+                if (learning.isNotEmpty()) {
+                    content.addView(sectionHeader(
+                        "📚 Kids Learning — English / Urdu (${learning.size})") {
+                        tab = "Categories"; selectedCategory = "Kids Learning"
+                        refreshChrome(); render() })
+                    content.addView(channelGrid(learning.take(6)))
+                }
                 val dramaCats = if (countryPref() == "IN")
                     listOf("Drama India", "Drama Pakistan")
                 else listOf("Drama Pakistan", "Drama India")
@@ -1274,6 +1678,19 @@ class MainActivity : Activity() {
                     content.addView(channelGrid(social))
                 }
             }
+            "LatestMovies" -> {
+                content.addView(backArrowButton(this) {
+                    tab = "Home"; refreshChrome(); render() })
+                content.addView(heading("🆕 Latest Movies"))
+                content.addView(body("Newest full movies from all " +
+                    all.count { it.category == "Movies" && it.yt.isNotBlank() } +
+                    " official movie channels — South Hindi-dubbed, Bollywood and Pakistani films. " +
+                    "Scenes, songs, trailers and shorts are filtered out. Tap any film, it plays from the official source."))
+                val latestBox = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL }
+                content.addView(latestBox)
+                fillLatestMovies(latestBox, horizontal = false)
+            }
             "Categories" -> {
                 val sel = selectedCategory
                 if (sel == null) {
@@ -1284,13 +1701,14 @@ class MainActivity : Activity() {
                         if (items.isEmpty()) null else cat to items
                     }
                     if (cats.isEmpty()) content.addView(body(s("noFilter")))
-                    for (chunk in cats.chunked(2)) {
+                    val catCols = if (tv) 4 else 2
+                    for (chunk in cats.chunked(catCols)) {
                         val row = LinearLayout(this).apply {
                             orientation = LinearLayout.HORIZONTAL }
                         chunk.forEach { (cat, items) -> row.addView(categoryCard(cat, items)) }
-                        if (chunk.size == 1) row.addView(View(this).apply {
+                        repeat(catCols - chunk.size) { row.addView(View(this).apply {
                             layoutParams = LinearLayout.LayoutParams(0, 1, 1f)
-                                .apply { setMargins(dp(4), dp(4), dp(4), dp(4)) } })
+                                .apply { setMargins(dp(4), dp(4), dp(4), dp(4)) } }) }
                         content.addView(row)
                     }
                 } else {
@@ -1398,7 +1816,7 @@ class MainActivity : Activity() {
                         typeface = AppFonts.bold; setPadding(0, dp(3), 0, 0) })
                 })
                 profileTop.addView(TextView(this).apply {
-                    text = "v2.4.0"; textSize = 13f; typeface = AppFonts.bold
+                    text = "v2.8.0"; textSize = 13f; typeface = AppFonts.bold
                     setTextColor(Color.parseColor("#081733")); background = round(gold, 16)
                     setPadding(dp(12), dp(6), dp(12), dp(6)) })
                 profile.addView(profileTop)
@@ -1485,7 +1903,7 @@ class MainActivity : Activity() {
                         "Clear recently watched channels?") {
                         prefs.edit().remove("recent").apply(); render() } })
                 content.addView(TextView(this).apply {
-                    text = "Pro TV Live v2.4.0  •  Official sources only  •  No login"
+                    text = "Pro TV Live v2.8.0  •  Official sources only  •  No login"
                     textSize = 12f; setTextColor(muted); gravity = Gravity.CENTER
                     setPadding(0, dp(20), 0, dp(6)) })
             }

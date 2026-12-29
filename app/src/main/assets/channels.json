@@ -1,5 +1,5 @@
 {
- "version": 10,
+ "version": 11,
  "updated": "2026-12-29",
  "channels": [
   {
@@ -1669,6 +1669,150 @@
    "yt": "UCZ_8G-59MoyBgO0RMfSwDRQ",
    "avatar": "https://i.ytimg.com/vi/IYWK4f1cvy0/hqdefault.jpg",
    "playlist": "PL4x7Of-X4Xhg6s9C4ft6BRmIw1nxrLnOF"
+  },
+  {
+   "id": 140,
+   "name": "WowKidz (Motu Patlu)",
+   "category": "Kids / Cartoons",
+   "kind": "VIDEOS",
+   "url": "https://www.youtube.com/@wowkidzofficialtv/videos",
+   "note": "Motu Patlu, Vir, Rudra official cartoon episodes",
+   "country": "IN",
+   "yt": "UCN8S4CqMRy6tVKVXvs7Bzeg",
+   "avatar": "https://yt3.googleusercontent.com/3uOW-LJchrMU9b4UBAvyxUB_jGj8McvtxhET8pqOhCYWQWNubxeYPYzmYWi91lOaiwp3zHM=s900-c-k-c0x00ffffff-no-rj",
+   "playlist": ""
+  },
+  {
+   "id": 141,
+   "name": "Green Gold TV (Chhota Bheem)",
+   "category": "Kids / Cartoons",
+   "kind": "VIDEOS",
+   "url": "https://www.youtube.com/@greengoldtv/videos",
+   "note": "Chhota Bheem official cartoon episodes",
+   "country": "IN",
+   "yt": "UCiBigY9XM-HaOxUc269ympg",
+   "avatar": "https://yt3.googleusercontent.com/xoLuFNh-ghmzHMDKaRs4k4EUl2KPF2eKOMfL854yARi9qLtszlYB-BbCp32-Oa7JmeCoGJpwpw=s900-c-k-c0x00ffffff-no-rj",
+   "playlist": ""
+  },
+  {
+   "id": 142,
+   "name": "PowerKids TV (Mowgli)",
+   "category": "Kids / Cartoons",
+   "kind": "VIDEOS",
+   "url": "https://www.youtube.com/@powerkidstv/videos",
+   "note": "Mowgli Jungle Book Hindi cartoon stories",
+   "country": "IN",
+   "yt": "UCj-SWZSE0AmotGSQ3apROHw",
+   "avatar": "https://yt3.googleusercontent.com/YxaykkozcK8iHddSeZQX16gvHngNU83EZI2wGtKWK6gLwf02FqRg8xnKFB-ouMnGT8CBYsfqCQo=s900-c-k-c0x00ffffff-no-rj",
+   "playlist": ""
+  },
+  {
+   "id": 143,
+   "name": "Sonic Gang (Shiva)",
+   "category": "Kids / Cartoons",
+   "kind": "VIDEOS",
+   "url": "https://www.youtube.com/@Sonic-Gang/videos",
+   "note": "Shiva official cartoon episodes, Sonic/Nick India",
+   "country": "IN",
+   "yt": "UC_nG9utuUtB_fxoMSx7j4sQ",
+   "avatar": "https://yt3.googleusercontent.com/vBUO_3UvuwLZ6ktiOKHmVAkbP7TYlzxjdhPeVikN3ahPiX1Subr6N856IXFnYoYA-nUjwKeiCQ=s900-c-k-c0x00ffffff-no-rj",
+   "playlist": ""
+  },
+  {
+   "id": 144,
+   "name": "Sony YAY!",
+   "category": "Kids / Cartoons",
+   "kind": "VIDEOS",
+   "url": "https://www.youtube.com/@sonyyay/videos",
+   "note": "Honey Bunny, Kicko official cartoon episodes",
+   "country": "IN",
+   "yt": "UC760cHmgkk00FRT1dw2DMdA",
+   "avatar": "https://yt3.googleusercontent.com/fNsAz9GI4IR5xm7sAIwIYEIu_5zxJi806yXDbESC4OckA6hQ_hxcaVmBTiUJVQyEnt1Ph9hc9A=s900-c-k-c0x00ffffff-no-rj",
+   "playlist": ""
+  },
+  {
+   "id": 145,
+   "name": "Kids Madani Channel",
+   "category": "Kids / Cartoons",
+   "kind": "VIDEOS",
+   "url": "https://www.youtube.com/@kidsmadanichannel/videos",
+   "note": "Pakistani kids cartoon, Ghulam Rasool, Quran learning poems",
+   "country": "PK",
+   "yt": "UCsNSt0fxMniSH9XHaNneZfw",
+   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_kkIgMAkrI-b6AESWzfc3Df4B0QeyGof8Qhd-M9I8hQPbs=s900-c-k-c0x00ffffff-no-rj",
+   "playlist": ""
+  },
+  {
+   "id": 146,
+   "name": "Urdu Fairy Tales",
+   "category": "Kids / Cartoons",
+   "kind": "VIDEOS",
+   "url": "https://www.youtube.com/@urdufairytales/videos",
+   "note": "Urdu cartoon fairy tales stories for kids",
+   "country": "PK",
+   "yt": "UCJ5djr7ssnILE9zHQtb0-9g",
+   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_nD1DpOUx50DRo8wmD3Byeyo8-v5fUNJW8lya7VfXsHNm0=s900-c-k-c0x00ffffff-no-rj",
+   "playlist": ""
+  },
+  {
+   "id": 147,
+   "name": "Pakkay Dost",
+   "category": "Kids Learning",
+   "kind": "VIDEOS",
+   "url": "https://www.youtube.com/@pakkaydost/videos",
+   "note": "Urdu learning puppet show, alphabet songs, Pakistani kids",
+   "country": "PK",
+   "yt": "UCIFctOKahjPacoBzJ6LEXBA",
+   "avatar": "https://yt3.googleusercontent.com/ApdTXvcXaMS-rMeiLOFgs7opTZf0FzbznHc6q7MP72vGK9znTB8tAOAm33z_YdtsEVwJBe3NAQ=s900-c-k-c0x00ffffff-no-rj",
+   "playlist": ""
+  },
+  {
+   "id": 148,
+   "name": "A4Alif School",
+   "category": "Kids Learning",
+   "kind": "VIDEOS",
+   "url": "https://www.youtube.com/@a4alif-school/videos",
+   "note": "Urdu learning alphabet rhymes Alif Bey for kids",
+   "country": "PK",
+   "yt": "UC0hmCccB-GboP_zDHBUZ9Mw",
+   "avatar": "https://yt3.googleusercontent.com/m88EGKrn5qzD8MhSn1XZvRUd3IhD5yl7vJ4Q8p1j8JKKRQcYoJCcyIR9j9CHNT9C06PTen0wAaI=s900-c-k-c0x00ffffff-no-rj",
+   "playlist": ""
+  },
+  {
+   "id": 149,
+   "name": "British Council LearnEnglish Kids",
+   "category": "Kids Learning",
+   "kind": "VIDEOS",
+   "url": "https://www.youtube.com/@BritishCouncilLEKids/videos",
+   "note": "English learning songs stories grammar, ages 5-12",
+   "country": "WORLD",
+   "yt": "UC-qWJlvaPME3MWvrY-yjXeA",
+   "avatar": "https://yt3.googleusercontent.com/bGuRf2Qn2mFnbDq4-bDFOU9WTSAE6Wyb4kLquwQqu0FGhAwDhZWfx7sNB0trW01XVVwOSykDyA=s900-c-k-c0x00ffffff-no-rj",
+   "playlist": ""
+  },
+  {
+   "id": 150,
+   "name": "English Singsing",
+   "category": "Kids Learning",
+   "kind": "VIDEOS",
+   "url": "https://www.youtube.com/@EnglishSingsing/videos",
+   "note": "English learning dialogues phonics stories for kids",
+   "country": "WORLD",
+   "yt": "UCGwA4GjY4nGMIYvaJiA0EGA",
+   "avatar": "https://yt3.googleusercontent.com/wXeMaXCcCpJAl8dDc4Exw9OZFWCEBkn4BqX8Bcx1mscv0_4IScyF6MPiNl_ECGoNlfp9NpC15w=s900-c-k-c0x00ffffff-no-rj",
+   "playlist": ""
+  },
+  {
+   "id": 151,
+   "name": "Super Simple Songs",
+   "category": "Kids Learning",
+   "kind": "VIDEOS",
+   "url": "https://www.youtube.com/@SuperSimpleSongs/videos",
+   "note": "English learning preschool songs ABC counting",
+   "country": "WORLD",
+   "yt": "UCLsooMJoIpl_7ux2jvdPB-Q",
+   "avatar": "https://yt3.googleusercontent.com/x7yHOvSWKX_olv_pgx1Ou4SsHI_eOg27sXy9jbNO15rHMG3y425LnmFIyoxDyvLA8Qi3k_0rWw=s900-c-k-c0x00ffffff-no-rj",
+   "playlist": ""
   }
  ]
 }

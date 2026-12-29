@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate channels.json (139 entries). URLs only from plan files / verified search 28 Dec 2026.
+"""Generate channels.json (151 entries). URLs only from plan files / verified search 28 Dec 2026.
 Empty url = guide entry, official link to be verified before enabling play."""
 import json, os
 Y="https://www.youtube.com/@{}/{}"
@@ -171,8 +171,23 @@ E=[
 ("Operation MBBS","Web Series","VIDEOS","https://www.youtube.com/playlist?list=PL4x7Of-X4XhhZ9VLUQlD_RlWdkrFWjMl9","Free Indian web series Season 1 \u2022 Dice Media official playlist"),
 ("What The Folks","Web Series","VIDEOS","https://www.youtube.com/playlist?list=PL4x7Of-X4XhiK_gmCcJF8xfrlQN_46nmj","Free Indian web series Season 1 \u2022 Dice Media official playlist"),
 ("Please Find Attached","Web Series","VIDEOS","https://www.youtube.com/playlist?list=PL4x7Of-X4Xhg6s9C4ft6BRmIw1nxrLnOF","Free Indian mini web series Season 1 \u2022 Dice Media official playlist"),
+
+# Cartoons + Kids Learning 12 — v2.8, IDs 140-151 (append, purane IDs/favorites mehfooz)
+# Sirf official channels, canonical ID + avatar 29 Dec 2026 verify. Re-upload nahi.
+("WowKidz (Motu Patlu)","Kids / Cartoons","VIDEOS",vid("wowkidzofficialtv"),"Motu Patlu, Vir, Rudra official cartoon episodes"),
+("Green Gold TV (Chhota Bheem)","Kids / Cartoons","VIDEOS",vid("greengoldtv"),"Chhota Bheem official cartoon episodes"),
+("PowerKids TV (Mowgli)","Kids / Cartoons","VIDEOS",vid("powerkidstv"),"Mowgli Jungle Book Hindi cartoon stories"),
+("Sonic Gang (Shiva)","Kids / Cartoons","VIDEOS",vid("Sonic-Gang"),"Shiva official cartoon episodes, Sonic/Nick India"),
+("Sony YAY!","Kids / Cartoons","VIDEOS",vid("sonyyay"),"Honey Bunny, Kicko official cartoon episodes"),
+("Kids Madani Channel","Kids / Cartoons","VIDEOS",vid("kidsmadanichannel"),"Pakistani kids cartoon, Ghulam Rasool, Quran learning poems"),
+("Urdu Fairy Tales","Kids / Cartoons","VIDEOS",vid("urdufairytales"),"Urdu cartoon fairy tales stories for kids"),
+("Pakkay Dost","Kids Learning","VIDEOS",vid("pakkaydost"),"Urdu learning puppet show, alphabet songs, Pakistani kids"),
+("A4Alif School","Kids Learning","VIDEOS",vid("a4alif-school"),"Urdu learning alphabet rhymes Alif Bey for kids"),
+("British Council LearnEnglish Kids","Kids Learning","VIDEOS",vid("BritishCouncilLEKids"),"English learning songs stories grammar, ages 5-12"),
+("English Singsing","Kids Learning","VIDEOS",vid("EnglishSingsing"),"English learning dialogues phonics stories for kids"),
+("Super Simple Songs","Kids Learning","VIDEOS",vid("SuperSimpleSongs"),"English learning preschool songs ABC counting"),
 ]
-assert len(E)==139, len(E)
+assert len(E)==151, len(E)
 # Step 2: har channel ka mulk (PK / IN / WORLD) — filters aur tartib ke liye
 CAT_COUNTRY={"Pakistan News":"PK","Drama Pakistan":"PK","India News":"IN","Drama India":"IN","India Guide":"IN"}
 NAME_COUNTRY={
@@ -195,6 +210,10 @@ NAME_COUNTRY={
  "Aspirants":"IN","Kota Factory":"IN","Very Parivarik":"IN",
  "Family Kirana Store":"IN","Cubicles":"IN","Operation MBBS":"IN",
  "What The Folks":"IN","Please Find Attached":"IN",
+ "WowKidz (Motu Patlu)":"IN","Green Gold TV (Chhota Bheem)":"IN",
+ "PowerKids TV (Mowgli)":"IN","Sonic Gang (Shiva)":"IN","Sony YAY!":"IN",
+ "Kids Madani Channel":"PK","Urdu Fairy Tales":"PK","Pakkay Dost":"PK",
+ "A4Alif School":"PK",
 }
 # v2.3 web series: official owner channel id + pehli episode ka thumbnail (tile poster)
 SERIES_META={
@@ -250,6 +269,6 @@ out=[{"id":i+1,"name":n,"category":c,"kind":k,"url":u,"note":note,"country":coun
       "avatar":(f"https://i.ytimg.com/vi/{SERIES_META[n][1]}/hqdefault.jpg" if n in SERIES_META else yt_of(u).get("avatar") or ("https://yt3.googleusercontent.com/LETCke5ULI4rYpy5XgYAWVv2ecCbAFWTr-JB5UTaekLBaTjuFjDEx0FaJR67TqZ5fwN7DTtt=s900-c-k-c0x00ffffff-no-rj" if n=="NESCAFE Basement" else AVATAR_BY_NAME.get(n,""))),
       "playlist":playlist_of(u)} for i,(n,c,k,u,note) in enumerate(E)]
 p=os.path.join(os.path.dirname(__file__),"app/src/main/assets/channels.json")
-json.dump({"version":10,"updated":"2026-12-29","channels":out},open(p,"w"),ensure_ascii=False,indent=1)
+json.dump({"version":11,"updated":"2026-12-29","channels":out},open(p,"w"),ensure_ascii=False,indent=1)
 print("channels",len(out),"with_url",sum(1 for x in out if x["url"]),"guide_no_url",sum(1 for x in out if not x["url"]))
 from collections import Counter; print(Counter(x["category"] for x in out)); print("country",Counter(x["country"] for x in out)); print("kind",Counter(x["kind"] for x in out))

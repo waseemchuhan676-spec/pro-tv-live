@@ -91,6 +91,9 @@ object OfficialVideoCrop {
       el.style.setProperty('opacity','1','important');
       el.style.setProperty('transform','none','important');
       el.style.setProperty('z-index','2147483647','important');
+      if(el.tagName==='IFRAME'){
+        try{ el.setAttribute('allow','autoplay; encrypted-media; fullscreen; picture-in-picture'); }catch(e){}
+      }
       var v=el.tagName==='VIDEO'?el:el.querySelector('video');
       if(v){
         v.style.setProperty('width','100%','important');
@@ -109,9 +112,18 @@ object OfficialVideoCrop {
           v.addEventListener('playing',function(){hasPlayed=true;});
           v.addEventListener('pause',function(){if(hasPlayed)userPaused=true;});
         }
-        if(!v.paused){ hasPlayed=true; return; }
+        if(!v.paused){
+          hasPlayed=true;
+          // v2.7 Noor TV: sound ke sath autoplay. Muted fallback
+          // se chala ho to chalney ke baad sound khud on karo
+          // (user ne khud mute kiya ho to dobara nahi — ye sirf
+          // shuru ke 9s window mein hai, userPaused par rukta hai).
+          try{ if(v.muted){ v.muted=false; v.volume=1; } }catch(e){}
+          return;
+        }
         if(hasPlayed) return;
         try{
+          v.muted=false; v.volume=1;
           var pr=v.play();
           if(pr&&pr.catch)pr.catch(function(){
             try{ v.muted=true; var p2=v.play();

@@ -11,6 +11,7 @@ import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
+import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.webkit.WebChromeClient
@@ -260,6 +261,14 @@ class SearchActivity : Activity() {
         }
         searchRow.addView(searchBox)
         searchRow.addView(Button(this).apply {
+            text = "🎤"; isAllCaps = false; textSize = 18f
+            contentDescription = "Voice search"
+            setTextColor(Color.WHITE); background = round(card, 28)
+            layoutParams = LinearLayout.LayoutParams(dp(60), dp(54)).apply { rightMargin = dp(8) }
+            setPadding(0, 0, 0, 0)
+            setOnClickListener { TvMode.startVoice(this@SearchActivity, 78, "Gana ya video bolen") }
+        })
+        searchRow.addView(Button(this).apply {
             text = "🔍 " + t("تلاش", "खोजें", "Search"); isAllCaps = false; textSize = 15f
             setTextColor(Color.parseColor("#081733")); typeface = AppFonts.bold; background = round(gold, 28)
             layoutParams = LinearLayout.LayoutParams(-2, dp(54))
@@ -401,6 +410,9 @@ class SearchActivity : Activity() {
         })
         setContentView(root)
         AppFonts.applyTo(root)
+        TvMode.overscan(root); TvMode.apply(root)
+        if (TvMode.isTv(this))
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
 
         if (!isOnline()) {
             status.text = t("انٹرنیٹ نہیں ہے۔ گانے/ویڈیوز آفیشل سورس سے چلتے ہیں، انٹرنیٹ ضروری ہے۔",
@@ -412,6 +424,31 @@ class SearchActivity : Activity() {
             // Channel ki tarha khulta hai: official home/results feed andar
             status.text = t("لوڈ ہو رہا ہے…", "लोड हो रहा है…", "Loading…")
             web.loadUrl("https://m.youtube.com/")
+        }
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            when (event.keyCode) {
+                KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY,
+                KeyEvent.KEYCODE_MEDIA_PAUSE -> {
+                    if (::web.isInitialized) TvMode.togglePlayPause(web); return true }
+                KeyEvent.KEYCODE_SEARCH, KeyEvent.KEYCODE_ASSIST -> {
+                    TvMode.startVoice(this, 78, "Gana ya video bolen"); return true }
+                KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> {
+                    val f = currentFocus
+                    if ((f == null || f is WebView) && ::web.isInitialized) {
+                        TvMode.togglePlayPause(web); return true }
+                }
+            }
+        }
+        return super.dispatchKeyEvent(event)
+    }
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION") super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 78 && resultCode == RESULT_OK) {
+            TvMode.voiceResult(data)?.let { searchBox.setText(it); doSearch(it) }
         }
     }
 
