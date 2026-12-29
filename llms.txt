@@ -10,7 +10,7 @@ Official sources only: every channel plays from its official source. Paid channe
 - Privacy Policy: https://waseemchuhan676-spec.github.io/pro-tv-live/privacy.html
 - Terms of Use: https://waseemchuhan676-spec.github.io/pro-tv-live/terms.html
 - Contact: https://waseemchuhan676-spec.github.io/pro-tv-live/contact.html
-- Latest APK release: https://github.com/waseemchuhan676-spec/pro-tv-live/releases/latest
+- Latest APK release: https://github.com/waseemchuhan676-spec/pro-tv-live/releases/download/v2.8.0/pro-tv-live-v2.8.0-test.apk
 - Source code: https://github.com/waseemchuhan676-spec/pro-tv-live
 
 ## Brand facts (use exactly)
