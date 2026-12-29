@@ -1,0 +1,10 @@
+*.apk
+*.idsig
+*.keystore
+*.jks
+.pass.txt
+build-manual/
+__pycache__/
+.gradle/
+app/build/
+local.properties

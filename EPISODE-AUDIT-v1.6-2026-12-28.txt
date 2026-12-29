@@ -1,0 +1,13 @@
+Screenshot channels test 28 Dec 2026 raat (server verify)
+ARY Films: RSS 200, latest asal FULL MOVIE BANDISH S2 PgVPcGbXH18 oEmbed 200
+Geo Films: RSS 200, Humsafar Short Film CL-hYvTQBiQ oEmbed 200
+HUM Telefilms: RSS 200, latest shorts skip -> Mere Meherbaan episode oEmbed 200
+Farid Nawaz: RSS 200, latest sab #shorts parts -> fallback latest oEmbed 200 (note)
+Internet Archive: guide 200, ab seedha feature_films page
+Plex Free Movies: guide 200 watch-free page
+HUM TV: RSS 200 latest episode clip oEmbed 200
+ARY Digital: RSS 200 teaser skip -> Lagan Lagi Ep 48 oEmbed 200
+Har Pal Geo: RSS 200 Dil Darwaish Episode 10 oEmbed 200
+Playlist embed sab 200 lekin teaser/shorts/unavailable risk tha.
+Fix: RSS se latest asal episode/film resolve, shorts/teaser/trailer/promo/recap skip,
+oEmbed embed-allowed verify, phir 1 tap autoplay. Fail ho to playlist, phir official page in-app.

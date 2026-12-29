@@ -1,0 +1,57 @@
+ 43 | Sports Guide | PTV Sports | GUIDE | HTTP 403 | final=https://sports.ptv.com.pk title=Attention Required! | Cloudflare
+ 44 | Sports Guide | Tamasha | GUIDE | HTTP 200 | final=https://tamashaweb.com title=Tamashaweb
+ 45 | Sports Guide | Tapmad | GUIDE | HTTP 200 | final=https://www.tapmad.com title=Watch Live Cricket, Sports, News, Dramas, Movies online on tapmad
+ 46 | Sports Guide | Myco | GUIDE | HTTP 200 | final=https://myco.io title=myco - Watch Live Sports, PSL, EPL, Movies, Dramas, News
+ 47 | Sports Guide | DD Sports | GUIDE | HTTP 200 | final=https://prasarbharati.gov.in/en/waves/ title=WAVES – Prasar Bharati
+ 48 | Sports Highlights | Pakistan Cricket (PCB) | VIDEOS | HTTP 200 | rss_entries=15 chosen=3ffgdgY4_Xo oembed=200 title=LIVE | PTV vs OGDCL | President's Cup One-Day 2026–27 | MZY1J first=LIVE | PTV vs OGDCL | President's Cup One-Day 2026–27 | MZY1J
+ 49 | Sports Highlights | ICC | VIDEOS | HTTP 200 | rss_entries=15 chosen=-Op1brUKSg4 oembed=200 title=ICC Women’s U19 T20 World Cup 2027 gets a grand launch in Dhaka first=ICC Women’s U19 T20 World Cup 2027 gets a grand launch in Dhaka
+ 50 | Sports Highlights | BCCI | GUIDE | HTTP 200 | final=https://www.bcci.tv title=Home
+ 51 | Sports Highlights | Pakistan Super League | VIDEOS | HTTP 200 | rss_entries=15 chosen=y2Z2_RKY_p8 oembed=200 title=David Warner On Fire! A Stunning 50 Against Rawalpindiz! | JAE1J first=David Warner On Fire! A Stunning 50 Against Rawalpindiz! | JAE1J
+ 52 | Religious | ARY Qtv | LIVE | HTTP 200 | final=https://live.aryqtv.tv title=ARY QTV Live Streaming
+ 53 | Religious | Madani Channel | GUIDE | HTTP 403 | final=https://madanichannel.tv title=
+ 54 | Religious | T-Series Bhakti Sagar | VIDEOS | HTTP 200 | rss_entries=15 chosen=C9kBunoN-F8 oembed=200 title=राधा वल्लभ की | Radha Vallabh Ki | Radha Krishna Bhajan | VISHNUPRIYA AVI JI | #vishnupriyaji first=राधा वल्लभ की | Radha Vallabh Ki | Radha Krishna Bhajan | VISHNUPRIYA AVI JI | #
+ 55 | Religious | Noor TV | GUIDE | HTTP 200 | final=https://www.thenoor.tv/ title=Noor TV free-to-air satellite on Sky Channel 738 broadcasting across Europe and worldwide. Islamic f
+ 56 | Wildlife / Science | WildEarth Live Safari | LIVE | HTTP 200 | live=True vid=WM0Gk39beQU oembed=200 final=https://www.youtube.com/@WildEarth/live
+ 57 | Wildlife / Science | explore.org Live Cams | GUIDE | HTTP 200 | final=https://explore.org title=Home | Explore.org
+ 58 | Wildlife / Science | Monterey Bay Aquarium Cams | GUIDE | HTTP 200 | final=https://www.montereybayaquarium.org/cams-videos/live-cams title=Live cams | Monterey Bay Aquarium
+ 59 | Wildlife / Science | Smithsonian Zoo Cams | GUIDE | HTTP 200 | final=https://nationalzoo.si.edu/webcams title=Webcams | Smithsonian's National Zoo and Conservation Biology Institute
+ 60 | Wildlife / Science | Nat Geo Animals | VIDEOS | HTTP 200 | rss_entries=15 chosen=E4yLLwHLoYw oembed=200 title=Incredible footage of an underwater forest #kelpforest first=Incredible footage of an underwater forest #kelpforest
+ 61 | Wildlife / Science | BBC Earth | VIDEOS | HTTP 200 | rss_entries=15 chosen=esnR_f98EFk oembed=200 title=The Monkeys That Hold Humans to Ransom | Planet Earth III | BBC Earth first=The Monkeys That Hold Humans to Ransom | Planet Earth III | BBC Earth
+ 62 | Wildlife / Science | Animal Planet | VIDEOS | HTTP 200 | rss_entries=15 chosen=CdIfABWPW1w oembed=200 title=Sweet Moments We’re Thankful For | The Crocodile Hunter | Animal Planet first=Sweet Moments We’re Thankful For | The Crocodile Hunter | Animal Planet
+ 63 | Wildlife / Science | Discovery | VIDEOS | HTTP 200 | rss_entries=15 chosen=c82Pphh4pZ8 oembed=200 title=Casino Chaos from Season 1 😵‍💫🎰 | Secret Life of a Vegas Casino | Discovery first=Casino Chaos from Season 1 😵‍💫🎰 | Secret Life of a Vegas Casino | Discovery
+ 64 | Wildlife / Science | NASA Live | LIVE | HTTP 200 | live=True vid=PhI1EBqEcmc oembed=200 final=https://www.youtube.com/@NASA/live
+ 65 | Education | Khan Academy | VIDEOS | HTTP 200 | rss_entries=15 chosen=3Ev1w22uLCg oembed=200 title=Stars (part 3) | Earth and space science | Khan Academy first=Stars (part 3) | Earth and space science | Khan Academy
+ 66 | Education | Khan Academy Kids | GUIDE | HTTP 200 | final=https://learn.khanacademy.org/khan-academy-kids/ title=Client Challenge
+ 67 | Education | CrashCourse | VIDEOS | HTTP 200 | rss_entries=15 chosen=gClQ3ZAiPQY oembed=200 title=Who is in the Bureaucracy?: Crash Course US Government #11 first=Who is in the Bureaucracy?: Crash Course US Government #11
+ 68 | Education | TED-Ed | VIDEOS | HTTP 200 | rss_entries=15 chosen=ngjMB3Cq8tk oembed=200 title=Why does it sometimes feel impossible to wake up? - Andrew McHill first=Why does it sometimes feel impossible to wake up? - Andrew McHill
+ 69 | Kids / Cartoons | PBS KIDS | GUIDE | HTTP 200 | final=https://pbskids.org title=PBS KIDS
+ 70 | Kids / Cartoons | Sesame Street | VIDEOS | HTTP 200 | rss_entries=15 chosen=sXmBeAk-Jv4 oembed=200 title=Winter Activities with Elmo ❄️ ⛄ | 40 Min | Sesame Street first=Winter Activities with Elmo ❄️ ⛄ | 40 Min | Sesame Street
+ 71 | Kids / Cartoons | Numberblocks | VIDEOS | HTTP 200 | rss_entries=15 chosen=pVE8Ys7XzB8 oembed=200 title=Relaxing Counting Stories for Kids | Learn to Count for Kids | Number Cartoon | Numberblocks first=Which Numberblocks character is it? #shorts #kids
+ 72 | Kids / Cartoons | Nat Geo Kids | VIDEOS | HTTP 200 | rss_entries=15 chosen=wrd0CNxz2nY oembed=200 title=Got a camera for Christmas? Here's how it works! | How Things Work | Nat Geo Kids first=Got a camera for Christmas? Here's how it works! | How Things Work | Nat Geo Kid
+ 73 | Kids / Cartoons | Discovery Kids India | VIDEOS | HTTP 200 | rss_entries=15 chosen=oW-Qqm_wKQc oembed=200 title=Ekans Aur Kung Fu Girl Ki Jodi!🐍🥋| Ekans - Snake Awake🐍| Kids Cartoon in Hindi ​| @DiscoveryKidsIN first=Kris Roll No 21🪈| Kris Ka Ghonsa Vs Pagdi Power!👊💥| Kids Cartoon | #shorts | @Di
+ 74 | Kids / Cartoons | ChuChu TV | VIDEOS | HTTP 200 | rss_entries=15 chosen=5KypjrobRE0 oembed=200 title=Counting 1 to 5 with Strawberries & Cookies! 🍓🍪 Number Song | Bestie & Friends by ChuChu TV first=Itsy Bitsy Christmas Tree - Part 2 #Shorts #babysongs #nurseryrhymes #merrychris
+ 75 | Kids / Cartoons | Infobells Hindi | VIDEOS | HTTP 200 | rss_entries=15 chosen=b2O-Ddtap0s oembed=200 title=अक्कड़ बक्कड़ बम्बे बो | Akkad Bakkad Bambe Bo | Chor Pakdo | Hindi Rhymes | Infobells #hindirhymes first=अक्कड़ बक्कड़ बम्बे बो | Akkad Bakkad Bambe Bo | Chor Pakdo | Hindi Rhymes | Inf
+ 76 | Kids / Cartoons | Pinkfong Baby Shark | VIDEOS | HTTP 200 | rss_entries=15 chosen=9qaAJCzZJ0g oembed=200 title=🧘‍♂️ Patience Test! #ninimo #orangecat #pinkfong first=🧘‍♂️ Patience Test! #ninimo #orangecat #pinkfong
+ 77 | Kids / Cartoons | Cocomelon | VIDEOS | HTTP 200 | rss_entries=15 chosen=XY6oBMmoRt8 oembed=200 title=What Sound Does the Animal Make? 🍂🦊👂 Fall Animal Toy Play Fun! #CoComelon first=What Sound Does the Animal Make? 🍂🦊👂 Fall Animal Toy Play Fun! #CoComelon
+ 78 | Music | Coke Studio Pakistan | VIDEOS | HTTP 200 | rss_entries=15 chosen=Ponou7WNKlk oembed=200 title=Diwanay Dil | Studio Version first=Coke Studio Special | O Balama | Coming Soon
+ 79 | Music | T-Series | VIDEOS | HTTP 200 | rss_entries=15 chosen=oV65tfPXYwE oembed=200 title=KING:Tere Bina Piya (Lyrical)| Shah Rukh Khan | Sachin-Jigar,Sonu Nigam,Shreya Ghoshal,Priya Saraiya first=KING:Tere Bina Piya (Lyrical)| Shah Rukh Khan | Sachin-Jigar,Sonu Nigam,Shreya G
+ 80 | Music | Zee Music Company | VIDEOS | HTTP 200 | rss_entries=15 chosen=DuCQsj8Izf8 oembed=200 title=Bhasad Macha - 8K Video | Deva | Shahid Kapoor, Pooja Hegde | Vishal Mishra, Mika Singh, Jyotica first=#LetsGetItParty #Honey3.0 #YoYoHoneySingh #LeoGrewal #ZeeMusicOriginals #shorts
+ 81 | Music | NESCAFE Basement | VIDEOS | HTTP 200 | rss_entries=15 chosen=prlWLTbvOLQ oembed=200 title=Kho Gaye in the making | NESCAFÉ Basement | Season 6 | 2025 first=Kho Gaye in the making | NESCAFÉ Basement | Season 6 | 2025
+ 82 | Music | Sony Music India | VIDEOS | HTTP 200 | rss_entries=15 chosen=xV5w9GASdvo oembed=200 title=Bheegi Bheegi - Lyrical Video | Emraan Hashmi, Kangana Ranaut | James | Pritam | Gangster first=Bheegi Bheegi - Lyrical Video | Emraan Hashmi, Kangana Ranaut | James | Pritam |
+ 83 | Music | Tips Official | VIDEOS | HTTP 200 | rss_entries=15 chosen=0P4WjFYuBgI oembed=200 title=Govinda Special Song Collection | Best Songs of Govinda | Superhit Hindi Songs | Hindi Gane first=Govinda Special Song Collection | Best Songs of Govinda | Superhit Hindi Songs |
+ 84 | Cooking | Food Fusion | VIDEOS | HTTP 200 | rss_entries=15 chosen=C_RIP9H672M oembed=200 title=Lebanese Lemon Garlic Chicken Recipe By Food Fusion first=Lebanese Lemon Garlic Chicken Recipe By Food Fusion
+ 85 | Cooking | Masala TV Recipes | VIDEOS | HTTP 200 | rss_entries=15 chosen=6rQfnkAO6D4 oembed=200 title=Beetroot Pome Salad, Chicken Tikka Pulao, Pome Cinnamon Tea | Rafia Durrani |Zaiqon Ki Duniya|EP 214 first=Beetroot Pome Salad, Chicken Tikka Pulao, Pome Cinnamon Tea | Rafia Durrani |Zai
+ 86 | Cooking | Ruby Ka Kitchen | VIDEOS | HTTP 200 | rss_entries=15 chosen=ildZE9IkwEI oembed=200 title=Mere Room ka Full Makeover & Tour VLOG - RKK first=Mere Room ka Full Makeover & Tour VLOG - RKK
+ 87 | Cooking | Kitchen with Amna | VIDEOS | HTTP 200 | rss_entries=15 chosen=5F6hHwEiM9Q oembed=200 title=Winter special laddu healthy dry fruits laddu recipe #dryfruits #winterspecial first=Winter special laddu healthy dry fruits laddu recipe #dryfruits #winterspecial
+ 88 | Travel | DW Travel | VIDEOS | HTTP 200 | rss_entries=15 chosen=oYbADkjWhnk oembed=200 title=Where are the women in Prague’s history? first=Where are the women in Prague’s history?
+ 89 | Travel | Euronews Travel | VIDEOS | HTTP 200 | rss_entries=15 chosen=jg18TFUhjaU oembed=200 title=Passengers drop 'emotional baggage' at Philadelphia airport before embarking on holiday first=Passengers drop 'emotional baggage' at Philadelphia airport before embarking on 
+ 90 | Travel | DW Documentary | VIDEOS | HTTP 200 | rss_entries=15 chosen=iRk8kaM3jFk oembed=200 title=How to survive a worldwide hit record | DW Documentary first=How to survive a worldwide hit record | DW Documentary
+ 91 | World News | Al Jazeera English | LIVE | HTTP 200 | live=True vid=gCNeDWCI0vo oembed=200 final=https://www.youtube.com/@AlJazeeraEnglish/live
+ 92 | World News | DW News | LIVE | HTTP 200 | live=True vid=LuKwFajn37U oembed=200 final=https://www.youtube.com/@DWNews/live
+ 93 | World News | France 24 English | LIVE | HTTP 200 | live=True vid=HvZt-nh9sGg oembed=200 final=https://www.youtube.com/@France24_en/live
+ 94 | World News | TRT World | LIVE | HTTP 200 | live=True vid=inJSphFFhaw oembed=200 final=https://www.youtube.com/@TRTWorld/live
+ 95 | World News | NHK World-Japan | LIVE | HTTP 200 | live=True vid=IimtbuqYIE8 oembed=200 final=https://www.youtube.com/@NHKWORLDJAPAN/live
+112 | Videos / Songs | Videos / Songs | VIDEOS | HTTP 200 | final=https://www.youtube.com/?app=desktop title=YouTube
+113 | Social | Friends Feed | GUIDE | HTTP 400 | final=https://www.facebook.com/?_rdr title=Error
+114 | Social | Photos / Short Clips | GUIDE | HTTP 200 | final=https://www.instagram.com/ title=Instagram
+115 | Social | Short Videos | GUIDE | HTTP 200 | final=https://www.tiktok.com/ title=TikTok - Make Your Day

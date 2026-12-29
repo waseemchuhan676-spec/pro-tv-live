@@ -1,0 +1,692 @@
+[
+ {
+  "id": 1,
+  "name": "Geo News",
+  "result": "ok src=(900, 900) jpg=9283",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 2,
+  "name": "ARY News",
+  "result": "ok src=(900, 900) jpg=12434",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 3,
+  "name": "Samaa TV",
+  "result": "ok src=(900, 900) jpg=9970",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 4,
+  "name": "Dunya News",
+  "result": "ok src=(900, 900) jpg=13328",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 5,
+  "name": "Hum News",
+  "result": "ok src=(900, 900) jpg=7905",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 6,
+  "name": "Express News",
+  "result": "ok src=(900, 900) jpg=9771",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 7,
+  "name": "92 News HD",
+  "result": "ok src=(900, 900) jpg=17423",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 8,
+  "name": "Aaj News",
+  "result": "ok src=(900, 900) jpg=8771",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 9,
+  "name": "BOL News",
+  "result": "ok src=(900, 900) jpg=11916",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 10,
+  "name": "GNN",
+  "result": "ok src=(900, 900) jpg=9747",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 11,
+  "name": "Dawn News",
+  "result": "ok src=(900, 900) jpg=9955",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 12,
+  "name": "Neo News",
+  "result": "ok src=(900, 900) jpg=8733",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 13,
+  "name": "24 News HD",
+  "result": "ok src=(900, 900) jpg=11870",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 14,
+  "name": "Aaj Tak",
+  "result": "ok src=(900, 900) jpg=14599",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 15,
+  "name": "India TV",
+  "result": "ok src=(900, 900) jpg=8650",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 16,
+  "name": "NDTV India",
+  "result": "ok src=(900, 900) jpg=15090",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 17,
+  "name": "India Today",
+  "result": "ok src=(900, 900) jpg=10971",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 18,
+  "name": "DD News",
+  "result": "ok src=(900, 900) jpg=11694",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 19,
+  "name": "ABP News",
+  "result": "ok src=(900, 900) jpg=7672",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 20,
+  "name": "Zee News",
+  "result": "ok src=(900, 900) jpg=9778",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 21,
+  "name": "Republic Bharat",
+  "result": "ok src=(900, 900) jpg=10273",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 22,
+  "name": "Times Now Navbharat",
+  "result": "ok src=(900, 900) jpg=16439",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 23,
+  "name": "WION",
+  "result": "ok src=(900, 900) jpg=9457",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 24,
+  "name": "News18 India",
+  "result": "ok src=(900, 900) jpg=15305",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 25,
+  "name": "CNN-News18",
+  "result": "ok src=(900, 900) jpg=8400",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 26,
+  "name": "TV9 Bharatvarsh",
+  "result": "ok src=(900, 900) jpg=13529",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 27,
+  "name": "HUM TV",
+  "result": "ok src=(900, 900) jpg=15062",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 28,
+  "name": "ARY Digital",
+  "result": "ok src=(900, 900) jpg=12713",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 29,
+  "name": "Har Pal Geo",
+  "result": "ok src=(900, 900) jpg=8973",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 30,
+  "name": "Green Entertainment",
+  "result": "FAIL HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy (https://w.wiki/4wJS). If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)",
+  "source": "channel logo file (YT channel deleted Dec 2026)"
+ },
+ {
+  "id": 31,
+  "name": "Express Entertainment",
+  "result": "ok src=(900, 900) jpg=12448",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 32,
+  "name": "A Plus Entertainment",
+  "result": "ok src=(900, 900) jpg=11171",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 33,
+  "name": "Aaj Entertainment",
+  "result": "ok src=(900, 900) jpg=14300",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 34,
+  "name": "Geo Kahani",
+  "result": "ok src=(900, 900) jpg=11580",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 35,
+  "name": "SET India",
+  "result": "ok src=(900, 900) jpg=13474",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 36,
+  "name": "Sony SAB",
+  "result": "ok src=(900, 900) jpg=12359",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 37,
+  "name": "Zee TV",
+  "result": "ok src=(900, 900) jpg=11624",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 38,
+  "name": "Colors TV",
+  "result": "ok src=(900, 900) jpg=6356",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 39,
+  "name": "StarPlus",
+  "result": "ok src=(900, 900) jpg=10992",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 40,
+  "name": "WAVES (Prasar Bharati)",
+  "result": "ok src=(1152, 1152) jpg=11571",
+  "source": "official WAVES site icon"
+ },
+ {
+  "id": 41,
+  "name": "Amazon MX Player",
+  "result": "ok src=(152, 152) jpg=9680",
+  "source": "official MX Player domain icon"
+ },
+ {
+  "id": 42,
+  "name": "ZEE5 Free",
+  "result": "ok src=(180, 180) jpg=7545",
+  "source": "official ZEE5 domain icon"
+ },
+ {
+  "id": 43,
+  "name": "PTV Sports",
+  "result": "ok src=(48, 48) jpg=10483",
+  "source": "official PTV Sports domain icon"
+ },
+ {
+  "id": 44,
+  "name": "Tamasha",
+  "result": "ok src=(192, 192) jpg=8481",
+  "source": "official Tamasha site icon"
+ },
+ {
+  "id": 45,
+  "name": "Tapmad",
+  "result": "ok src=(256, 256) jpg=4439",
+  "source": "official Tapmad site icon"
+ },
+ {
+  "id": 46,
+  "name": "Myco",
+  "result": "ok src=(2400, 1260) jpg=9347",
+  "source": "official Myco og:image logo"
+ },
+ {
+  "id": 47,
+  "name": "DD Sports",
+  "result": "ok src=(192, 192) jpg=9695",
+  "source": "Prasar Bharati (parent) official logo"
+ },
+ {
+  "id": 48,
+  "name": "Pakistan Cricket (PCB)",
+  "result": "ok src=(900, 900) jpg=14539",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 49,
+  "name": "ICC",
+  "result": "ok src=(900, 900) jpg=14971",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 50,
+  "name": "BCCI",
+  "result": "ok src=(1200, 630) jpg=13048",
+  "source": "official BCCI og:image"
+ },
+ {
+  "id": 51,
+  "name": "Pakistan Super League",
+  "result": "ok src=(900, 900) jpg=9643",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 52,
+  "name": "ARY Qtv",
+  "result": "ok src=(77, 85) jpg=12829",
+  "source": "official ARY Qtv logo file"
+ },
+ {
+  "id": 53,
+  "name": "Madani Channel",
+  "result": "ok src=(900, 900) jpg=9777",
+  "source": "official Madani Channel YT avatar"
+ },
+ {
+  "id": 54,
+  "name": "T-Series Bhakti Sagar",
+  "result": "ok src=(900, 900) jpg=31792",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 55,
+  "name": "Noor TV",
+  "result": "ok src=(192, 192) jpg=12312",
+  "source": "official Noor TV logo"
+ },
+ {
+  "id": 56,
+  "name": "WildEarth Live Safari",
+  "result": "ok src=(900, 900) jpg=11368",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 57,
+  "name": "explore.org Live Cams",
+  "result": "ok src=(180, 180) jpg=12032",
+  "source": "official explore.org icon"
+ },
+ {
+  "id": 58,
+  "name": "Monterey Bay Aquarium Cams",
+  "result": "ok src=(180, 180) jpg=13618",
+  "source": "official aquarium icon"
+ },
+ {
+  "id": 59,
+  "name": "Smithsonian Zoo Cams",
+  "result": "ok src=(32, 32) jpg=8385",
+  "source": "official Smithsonian Zoo icon"
+ },
+ {
+  "id": 60,
+  "name": "Nat Geo Animals",
+  "result": "ok src=(900, 900) jpg=6901",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 61,
+  "name": "BBC Earth",
+  "result": "ok src=(900, 900) jpg=14862",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 62,
+  "name": "Animal Planet",
+  "result": "ok src=(900, 900) jpg=27561",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 63,
+  "name": "Discovery",
+  "result": "ok src=(900, 900) jpg=13721",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 64,
+  "name": "NASA Live",
+  "result": "ok src=(900, 900) jpg=18869",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 65,
+  "name": "Khan Academy",
+  "result": "ok src=(900, 900) jpg=7563",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 66,
+  "name": "Khan Academy Kids",
+  "result": "ok src=(256, 256) jpg=8169",
+  "source": "official Khan Academy Kids domain icon"
+ },
+ {
+  "id": 67,
+  "name": "CrashCourse",
+  "result": "ok src=(900, 900) jpg=11567",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 68,
+  "name": "TED-Ed",
+  "result": "ok src=(900, 900) jpg=5873",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 69,
+  "name": "PBS KIDS",
+  "result": "ok src=(512, 512) jpg=13142",
+  "source": "official PBS KIDS logo"
+ },
+ {
+  "id": 70,
+  "name": "Sesame Street",
+  "result": "ok src=(900, 900) jpg=13157",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 71,
+  "name": "Numberblocks",
+  "result": "ok src=(900, 900) jpg=13532",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 72,
+  "name": "Nat Geo Kids",
+  "result": "ok src=(900, 900) jpg=20578",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 73,
+  "name": "Discovery Kids India",
+  "result": "ok src=(900, 900) jpg=11710",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 74,
+  "name": "ChuChu TV",
+  "result": "ok src=(900, 900) jpg=13154",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 75,
+  "name": "Infobells Hindi",
+  "result": "ok src=(900, 900) jpg=18400",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 76,
+  "name": "Pinkfong Baby Shark",
+  "result": "ok src=(256, 256) jpg=15586",
+  "source": "official Pinkfong domain icon (YT avatar 403)"
+ },
+ {
+  "id": 77,
+  "name": "Cocomelon",
+  "result": "ok src=(900, 900) jpg=12943",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 78,
+  "name": "Coke Studio Pakistan",
+  "result": "ok src=(900, 900) jpg=11906",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 79,
+  "name": "T-Series",
+  "result": "ok src=(900, 900) jpg=8932",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 80,
+  "name": "Zee Music Company",
+  "result": "ok src=(900, 900) jpg=7894",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 81,
+  "name": "NESCAFE Basement",
+  "result": "ok src=(900, 900) jpg=16012",
+  "source": "official NESCAFE Basement YT avatar"
+ },
+ {
+  "id": 82,
+  "name": "Sony Music India",
+  "result": "ok src=(900, 900) jpg=13842",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 83,
+  "name": "Tips Official",
+  "result": "ok src=(900, 900) jpg=13487",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 84,
+  "name": "Food Fusion",
+  "result": "ok src=(900, 900) jpg=17741",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 85,
+  "name": "Masala TV Recipes",
+  "result": "ok src=(900, 900) jpg=11174",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 86,
+  "name": "Ruby Ka Kitchen",
+  "result": "ok src=(900, 900) jpg=17965",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 87,
+  "name": "Kitchen with Amna",
+  "result": "ok src=(900, 900) jpg=27636",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 88,
+  "name": "DW Travel",
+  "result": "ok src=(900, 900) jpg=9880",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 89,
+  "name": "Euronews Travel",
+  "result": "ok src=(900, 900) jpg=11591",
+  "source": "official Euronews Travel YT avatar"
+ },
+ {
+  "id": 90,
+  "name": "DW Documentary",
+  "result": "ok src=(900, 900) jpg=9880",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 91,
+  "name": "Al Jazeera English",
+  "result": "ok src=(900, 900) jpg=10436",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 92,
+  "name": "DW News",
+  "result": "ok src=(900, 900) jpg=9880",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 93,
+  "name": "France 24 English",
+  "result": "ok src=(900, 900) jpg=13819",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 94,
+  "name": "TRT World",
+  "result": "ok src=(900, 900) jpg=5336",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 95,
+  "name": "NHK World-Japan",
+  "result": "ok src=(900, 900) jpg=13099",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 96,
+  "name": "Goldmines",
+  "result": "ok src=(900, 900) jpg=16037",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 97,
+  "name": "Goldmines Bollywood",
+  "result": "ok src=(900, 900) jpg=18960",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 98,
+  "name": "Shemaroo Movies",
+  "result": "ok src=(900, 900) jpg=7655",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 99,
+  "name": "Ultra Bollywood",
+  "result": "ok src=(900, 900) jpg=17437",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 100,
+  "name": "Ultra Movie Parlour",
+  "result": "ok src=(900, 900) jpg=22262",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 101,
+  "name": "Rajshri",
+  "result": "ok src=(900, 900) jpg=19318",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 102,
+  "name": "B4U Movies",
+  "result": "ok src=(900, 900) jpg=13048",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 103,
+  "name": "Pen Movies",
+  "result": "ok src=(900, 900) jpg=11194",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 104,
+  "name": "Venus Movies",
+  "result": "ok src=(900, 900) jpg=7926",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 105,
+  "name": "Aditya Movies",
+  "result": "ok src=(900, 900) jpg=10539",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 106,
+  "name": "ARY Films",
+  "result": "ok src=(900, 900) jpg=10422",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 107,
+  "name": "Geo Films",
+  "result": "ok src=(900, 900) jpg=11957",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 108,
+  "name": "HUM Telefilms",
+  "result": "ok src=(900, 900) jpg=12277",
+  "source": "official HUM Telefilms YT avatar"
+ },
+ {
+  "id": 109,
+  "name": "Farid Nawaz Productions",
+  "result": "ok src=(900, 900) jpg=5731",
+  "source": "official YouTube avatar"
+ },
+ {
+  "id": 110,
+  "name": "Internet Archive Films",
+  "result": "ok src=(180, 180) jpg=8601",
+  "source": "official Internet Archive icon"
+ },
+ {
+  "id": 111,
+  "name": "Plex Free Movies",
+  "result": "ok src=(192, 192) jpg=4980",
+  "source": "official Plex icon"
+ },
+ {
+  "id": 112,
+  "name": "Videos / Songs",
+  "result": "skip-own-icon",
+  "source": ""
+ },
+ {
+  "id": 113,
+  "name": "Friends Feed",
+  "result": "skip-own-icon",
+  "source": ""
+ },
+ {
+  "id": 114,
+  "name": "Photos / Short Clips",
+  "result": "skip-own-icon",
+  "source": ""
+ },
+ {
+  "id": 115,
+  "name": "Short Videos",
+  "result": "skip-own-icon",
+  "source": ""
+ }
+]
