@@ -1,0 +1,21 @@
+{
+ "name": "Pro TV Live",
+ "short_name": "Pro TV Live",
+ "description": "Pakistan and India free official TV channels, live match guide, drama, movies, South movies in Hindi and web series. Official sources only, no login.",
+ "start_url": "pc.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#071a3a",
+ "theme_color": "#071a3a",
+ "icons": [
+  {
+   "src": "logo-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "categories": [
+  "entertainment"
+ ]
+}

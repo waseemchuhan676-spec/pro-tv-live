@@ -4,6 +4,8 @@ Official sources only: every channel plays from its official source. Paid channe
 
 ## Pages
 - Home / download: https://waseemchuhan676-spec.github.io/pro-tv-live/
+- PC version (installable PWA for Windows/Mac/Linux): https://waseemchuhan676-spec.github.io/pro-tv-live/pc.html
+- LED / Android TV version (APK install guide): https://waseemchuhan676-spec.github.io/pro-tv-live/tv.html
 - About: https://waseemchuhan676-spec.github.io/pro-tv-live/about.html
 - Privacy Policy: https://waseemchuhan676-spec.github.io/pro-tv-live/privacy.html
 - Terms of Use: https://waseemchuhan676-spec.github.io/pro-tv-live/terms.html
